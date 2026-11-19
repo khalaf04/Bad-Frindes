@@ -1,0 +1,6 @@
+{
+  "name": "أصدقاء السوء - Bad Friends",
+  "description": "لعبة ورق عربية جماعية للخداع وكشف الحقيقة مع دعم اللعب الجماعي على نفس الجهاز والذكاء الاصطناعي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

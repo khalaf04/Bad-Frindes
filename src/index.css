@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+    --font-body: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+  }
+
+  html, body {
+    font-family: var(--font-body);
+    background-color: #09090b;
+    color: #f4f4f5;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Screen reader only - skip to content link */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .sr-only:focus {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 9999;
+    width: auto;
+    height: auto;
+    padding: 0.75rem 1.5rem;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    background-color: #ED2939;
+    color: white;
+    font-weight: bold;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* 3D Card Flip Utilities */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Tactile Beveled Arcade Buttons */
+.btn-arcade-crimson {
+  background: linear-gradient(180deg, #ff3b4b 0%, #ed2939 52%, #be1523 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -3px 0 rgba(70, 0, 10, 0.55),
+    0 8px 20px -4px rgba(237, 41, 57, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.65);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), filter 140ms ease, box-shadow 140ms ease;
+}
+.btn-arcade-crimson:hover:not(:disabled) {
+  filter: brightness(1.07);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(70, 0, 10, 0.55),
+    0 10px 26px -3px rgba(237, 41, 57, 0.7),
+    0 3px 8px rgba(0, 0, 0, 0.7);
+}
+.btn-arcade-crimson:active:not(:disabled) {
+  transform: scale(0.94) translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(70, 0, 10, 0.55),
+    0 3px 10px -2px rgba(237, 41, 57, 0.45);
+}
+.btn-arcade-crimson:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -3px 0 rgba(70, 0, 10, 0.55),
+    0 8px 20px -4px rgba(237, 41, 57, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.65),
+    0 0 0 3px rgba(237, 41, 57, 0.5);
+}
+
+.btn-arcade-emerald {
+  background: linear-gradient(180deg, #22d394 0%, #10b981 52%, #058c5f 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -3px 0 rgba(2, 50, 34, 0.55),
+    0 8px 20px -4px rgba(16, 185, 129, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.65);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), filter 140ms ease, box-shadow 140ms ease;
+}
+.btn-arcade-emerald:hover:not(:disabled) {
+  filter: brightness(1.07);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(2, 50, 34, 0.55),
+    0 10px 26px -3px rgba(16, 185, 129, 0.65),
+    0 3px 8px rgba(0, 0, 0, 0.7);
+}
+.btn-arcade-emerald:active:not(:disabled) {
+  transform: scale(0.94) translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(2, 50, 34, 0.55),
+    0 3px 10px -2px rgba(16, 185, 129, 0.4);
+}
+.btn-arcade-emerald:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -3px 0 rgba(2, 50, 34, 0.55),
+    0 8px 20px -4px rgba(16, 185, 129, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.65),
+    0 0 0 3px rgba(16, 185, 129, 0.5);
+}
+
+/* Pulsing Crimson/Gold Rim Glow for Active Player Seat */
+@keyframes activeSeatRim {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1.5px rgba(245, 158, 11, 0.85),
+      0 0 16px 2px rgba(237, 41, 57, 0.45),
+      0 8px 18px rgba(0, 0, 0, 0.65);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgba(251, 191, 36, 1),
+      0 0 24px 5px rgba(237, 41, 57, 0.7),
+      0 8px 20px rgba(0, 0, 0, 0.7);
+  }
+}
+
+.animate-active-rim {
+  animation: activeSeatRim 1.9s ease-in-out infinite;
+}
+
+/* Ambient Floating Embers */
+@keyframes emberFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--ember-dx, 14px), -140px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.ember-particle {
+  animation: emberFloat var(--ember-dur, 7s) linear infinite;
+  animation-delay: var(--ember-delay, 0s);
+}
+
+/* Camera Micro-Shake on Penalty Slam */
+@keyframes boardMicroShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-4px, 3px, 0); }
+  30% { transform: translate3d(4px, -3px, 0); }
+  45% { transform: translate3d(-3px, -2px, 0); }
+  60% { transform: translate3d(3px, 2px, 0); }
+  75% { transform: translate3d(-2px, 1px, 0); }
+}
+
+.animate-board-shake {
+  animation: boardMicroShake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Crimson Impact Edge Flash */
+@keyframes impactEdgeFlash {
+  0% { opacity: 0.78; }
+  100% { opacity: 0; }
+}
+
+.animate-impact-flash {
+  animation: impactEdgeFlash 520ms ease-out forwards;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(20, 20, 22, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(237, 41, 57, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Safe Area support for devices with notches */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+  .pb-safe-lg {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
